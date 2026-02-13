@@ -1,64 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
-    
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>html page</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fecfef);
+        font-family: 'Comic Sans MS', cursive;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3em;
+        color: white;
+        text-shadow: 2px 2px 8px #ff4d6d;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    button {
+        padding: 15px 40px;
+        font-size: 1.5em;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 20px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn:hover {
+        background-color: #ff1e4d;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff4d6d;
+        position: absolute;
+    }
+
+    .message {
+        font-size: 2em;
+        color: white;
+        margin-top: 20px;
+        display: none;
+        animation: pop 1s ease forwards;
+    }
+
+    @keyframes pop {
+        from {transform: scale(0); opacity: 0;}
+        to {transform: scale(1); opacity: 1;}
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.7);
+        font-size: 2em;
+        animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+
+    .cartoon {
+        position: absolute;
+        font-size: 4em;
+    }
+
+    .bear1 { left: 5%; bottom: 5%; }
+    .bear2 { right: 5%; bottom: 5%; }
+
+</style>
 </head>
+
 <body>
-    <div class="overall-background">
 
-    
-    <header class="header">
-        <nav class="navbar navbar-style">
-            <div class="container">
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#micon">
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                    </button>
-                   
-                    <a href=""><img class="logo" src="c:\Users\viney\Downloads\logo.png.jpg"></a>
-
-                </div>
-                <div class="collapse navbar-collapse" id="micon">
-                <ul class="nav navbar-nav navbar-right">
-                    <li><a href="">products</a></li>
-                    <li><a href="">features</a></li>
-                    <li><a href="">pricing</a></li>
-                    <li><a href="">company</a></li>
-                    <li><a href="">help</a></li>
-
-                </ul>
-            </div>
-            </div>
-        </nav>
-
-        <div class="container">
-            <div class="row d-flex align-items-center">
-                <div class="col-sm-6 banner-info">
-                    <h1>Open a mobile money <br>account today with monese</h1>
-                    <p>get your monese account to start <br>spending,sending and saving in minutes</p>
-                    <a class="btn btn-first" href=""><img src="c:\Users\viney\Downloads\google app.png" class="google"></a>
-                    <a class="btn btn-second" href="#"><img src="c:\Users\viney\Downloads\apple-app-store-logo.jpg" class="apple"></a>
-
-                </div>
-                <div class="col-sm-6 banner-image">
-                    <img src="c:\Users\viney\Downloads\1621967345-image6-removebg-preview.png" class="img-  responsive">
-
-                </div>
-
-            </div>
-
-        </div>
-        
-
-    </header>
+<div class="container">
+    <h1>Will You Be My Valentine? 💘</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+    <div class="message" id="loveMessage">Give me BJ!!! I Love You So Much dee GUNDUSSS</div>
 </div>
+
+<!-- Cute cartoon bears -->
+<div class="cartoon bear1">🐻🌹</div>
+<div class="cartoon bear2">🐻💝</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("loveMessage");
+
+    // Move No button randomly
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // Yes button action
+    yesBtn.addEventListener("click", function() {
+        message.style.display = "block";
+    });
+
+    // Generate floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
 </body>
 </html>
